@@ -273,7 +273,7 @@ function buildPages() {
     <p>Roast, melodies, ink, honours… sab khatam.</p>
     <p>Par teri kahani ka ek panna abhi bhi chhupa hai 🧿 31.12.2026 ⏳</p>`),
     postPage('posts/file6.webp', postURL(HB, POSTS.file6.id), 'Five files. Five codes. One name.', '28 December', 'Bhaiii... seeing my own replies in this just got me ❤️ For a second I really thought it was over.. then FILE 00? showed up 😭 Now I can\'t wait for the 31st. Love u guys. Tahir Bhaijaan what an edit 🔥'));
-  spread(postPage('posts/exec.webp', postURL(HB, POSTS.exec.id), 'The Execution 🎬', '29 December · real chats, real lafde 😭'),
+  spread(postPage('posts/exec.webp', postURL(HB, POSTS.exec.id), 'The Execution 🎬', '29 December · real chats, real lafde 😭', 'Man.. I\'m speechless. You all have been planning my birthday since November itself… Now I finally get why my GC Chosen Ones has been so inactive lately 💔 I\'m really lucky to have each and every one of you. Dil se shukriya everyone. Love you all so much 💙💚💛💜🩷'),
     story('29 December', 'Final reveal 31st ko ⏳', `<p>Plan 31 ka tha. Lafda roz ka 😂</p>
     <p>Ye tha behind the scenes, jo kisi ne nahi dekha.</p>
     <p>Bas ek panna baaki hai…</p>`));

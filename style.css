@@ -516,6 +516,7 @@ body.room-on #book::after{content:"";position:absolute;left:2%;right:2%;bottom:-
 #mZoomBtn .ic{width:20px;height:20px}
 #mZoomBtn.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 #mZoom{position:absolute;inset:0;z-index:30;background:rgba(12,8,6,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;opacity:0;transition:opacity .25s}
+#mZoom[hidden]{display:none}
 #mZoom.on{opacity:1}
 #mZoom header{display:flex;align-items:flex-start;gap:12px;padding:calc(var(--sat) + 14px) 16px 10px;color:#efe4d2;font-family:var(--sans)}
 #mZoom .zt{flex:1;min-width:0}
