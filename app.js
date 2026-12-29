@@ -12,7 +12,7 @@ const PREVIEW = /[?&#]preview\b/.test(location.search + location.hash);
 let unlocked = PREVIEW || Date.now() >= BIRTHDAY;
 const ONLINE = /^https?:$/.test(location.protocol);
 const A = p => (window.__ASSETS && __ASSETS[p]) || 'assets/' + p;
-const postURL = (u, id) => `https://x.com/${u}/status/${id}`;
+const postURL = (u, id) => id ? `https://x.com/${u}/status/${id}` : `https://x.com/${u}`;
 
 // The birthday countdown (CD) his friends posted on X, one per day, with Armaan's replies
 const WISHES = [
@@ -45,6 +45,7 @@ const WISHES = [
   {n:'Sana',       h:'siza_sana',       id:'2136897942510571791', d:4,  w:'Arz kiya hai... Dur se dekha to samandar nazar aya, pass jake dekha to Bandar tha 🐒😭 Armaan = 🐒💀', r:''},
   {n:'Pranav',     h:'Pdevilx64251513', id:'2137263191453515949', d:3,  w:'May Allah transform your aspirations into milestones and your existence into a beautiful testament of blessings.', r:''},
   {n:'Tahir',      h:'King_Messi_010',  id:'2137619022690804090', d:2,  w:'May your destiny transcend every expectation and your life become a masterpiece of beautifully unforeseen possibilities.', r:''},
+  {n:'Naziya',     h:'naaazzz31',       id:'', d:1,  w:'May your presence always be celebrated, your kindness remembered, and your life blessed with a thousand beautiful surprises 🤍👑🐯', r:''},
 ];
 const HB = 'HBDARMAAN';
 const POSTS = {
@@ -126,7 +127,7 @@ const chapter = (n, title, sub, dd, faces, unlock) => page('chapter', `<p class=
 function dayPage(w) {
   const dt = dayDate(w.d), len = w.w.length;
   return page('day', `<p class="date">${WD[dt.getUTCDay()]},<br>${dt.getUTCDate()} December<small>2026</small></p>
-    <div class="stamp"><b>${w.d}</b><span>days left</span></div>
+    <div class="stamp"><b>${w.d}</b><span>${w.d === 1 ? 'day left' : 'days left'}</span></div>
     <figure class="pola" style="--r:${(rnd() * 5 - 4).toFixed(1)}deg">${tape(['', 'p', 'g'][w.d % 3], '')}<div class="ph">${pfpImg(w.h)}</div><figcaption class="nm">${esc(w.n)}<small>@${esc(w.h)}</small></figcaption></figure>
     <div class="fromk"><span>a dua from</span><b>${esc(w.n)}</b><i>${ICON.heart}</i></div>
     <button class="vn" type="button" data-h="${esc(w.h)}" aria-label="Play ${esc(w.n)}'s voice note"><i class="pl"></i><span class="wave">${'<b></b>'.repeat(12)}</span><em>hear ${esc(w.n)}</em></button>
@@ -137,11 +138,11 @@ function dayPage(w) {
 function friendPage(w) {
   const dt = dayDate(w.d), len = w.w.length;
   const shot = w.img === false
-    ? `<div class="tcard"><span class="who">${av(w.h)}<b>${esc(w.n)}<small>@${esc(w.h)}</small></b></span><p>${esc(w.w)}</p><span class="tl">#HBDArmaan · ${w.d} days left</span></div>`
+    ? `<div class="tcard"><span class="who">${av(w.h)}<b>${esc(w.n)}<small>@${esc(w.h)}</small></b></span><p>${esc(w.w)}</p><span class="tl">#HBDArmaan · ${w.d === 1 ? '1 day left' : w.d + ' days left'}</span></div>`
     : `<img alt="${esc(w.n)}'s countdown post on X" decoding="async" src="${A(`posts/cd-${w.h}.webp`)}">`;
   const rs = !w.r ? 0 : w.r.length > 130 ? 3.7 : w.r.length > 95 ? 4 : 4.3;
   return page('friend' + (w.r ? ' has-reply' : ''), `
-    <div class="stamp"><b>${w.d}</b><span>days left</span></div>
+    <div class="stamp"><b>${w.d}</b><span>${w.d === 1 ? 'day left' : 'days left'}</span></div>
     <div class="who">
       <figure class="pola" style="--r:${(rnd() * 5 - 4).toFixed(1)}deg">${tape(['', 'p', 'g'][w.d % 3], '')}<div class="ph">${pfpImg(w.h)}</div></figure>
       <div class="meta"><p class="date">${WD[dt.getUTCDay()]}, ${dt.getUTCDate()} December</p>
