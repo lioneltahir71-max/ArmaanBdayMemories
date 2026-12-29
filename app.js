@@ -843,7 +843,16 @@ function doorIdle() {
   $$('#book img, #room img').slice(0, 30).forEach(i => i.decode && i.decode().catch(() => {}));
   // and get the museum ready behind the door, so opening it doesn't stutter
   const ready = () => { if (!opened && window.MemGallery && MemGallery.prep) MemGallery.prep(museumCtx(true)); };
-  setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(ready, {timeout: 1500}) : ready()), 700);
+  whenGallery(60000).then(ok => ok && setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(ready, {timeout: 1500}) : ready()), 700));
+}
+// the 3D museum script is big; on a slow connection it may still be on its way
+function whenGallery(ms) {
+  if (window.MemGallery) return Promise.resolve(true);
+  return new Promise(res => {
+    const done = ok => { clearTimeout(t); removeEventListener('memgallery', yes); res(ok); }, yes = () => done(true);
+    addEventListener('memgallery', yes);
+    const t = setTimeout(() => done(!!window.MemGallery), ms);
+  });
 }
 async function openDiary() {
   if (opened) return; opened = true;
@@ -857,17 +866,24 @@ async function openDiary() {
   tl.to('#doorHint', {opacity: 0, duration: .3}, 0)
     .add(() => { knock(); gsap.fromTo('#doorArt .leaf', {x: 0}, {x: 1.5, duration: .05, yoyo: true, repeat: 3}); }, .1)
     .add(() => { knock(); gsap.fromTo('#doorArt .leaf', {x: 0}, {x: 1.5, duration: .05, yoyo: true, repeat: 3}); }, .42)
+    // if the museum behind the door isn't ready yet, wait at the door a moment (like someone's coming to open it)
+    .add(() => { if (!museumGo.done) { tl.pause(); museumGo.then(() => tl.resume()); } }, 1.22)
+    .add(() => { if (window.MemGallery && MemGallery.hold) MemGallery.hold(3400 * q); }, 1.25)
     .add(() => noise(.9, 300, 160, .05, 3), 1.3)
     .to('#doorArt .spill', {opacity: 1, duration: 1.6}, 1.3)
     .to('#doorArt .tag', {opacity: 0, duration: .25}, 1.3)
     .to('#doorArt .leaf', {rotateY: 72, transformPerspective: 2200, duration: 1.9 * q, ease: 'power2.inOut'}, 1.3)
     .to('#doorArt .leaf .shine', {opacity: .45, duration: 1.9 * q, ease: 'power2.inOut'}, 1.3)
     .to('#doorCam', {scale: 3.4, duration: 1.8 * q, ease: 'power2.in'}, 2.5)
-    .add(() => { const m = $('#museum'); m.style.opacity = 0; m.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => { m.style.opacity = 1; })); }, 3.5)
-    .to(door, {opacity: 0, duration: .7}, 3.6)
-    .set(door, {display: 'none'});
-  // the museum is built while the door opens
-  if (window.MemGallery) walkIn(true); else tl.add(showDiary, 3.6);
+    .add(() => { if (!museumGo.ok) return; const m = $('#museum'); m.style.opacity = 0; m.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => { m.style.opacity = 1; })); }, 3.5)
+    .set(door, {display: 'none'}, 4.5); // the museum fades in on top of the door; no need to fade both
+  // the museum gets ready (if it isn't already) while he knocks; no museum script after 15s → the diary
+  const museumGo = whenGallery(15000).then(ok => {
+    museumGo.ok = ok;
+    if (!ok) { tl.add(showDiary, 3.6); return; }
+    walkIn(true);
+    return MemGallery.whenReady();
+  }).catch(() => {}).then(() => { museumGo.done = true; });
 }
 $('#openBtn').addEventListener('click', openDiary);
 addEventListener('keydown', e => { if (!opened && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openDiary(); } });
