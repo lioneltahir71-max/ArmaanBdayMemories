@@ -360,7 +360,8 @@ body.room-on #book::after{content:"";position:absolute;left:2%;right:2%;bottom:-
 #doorArt .hole{position:absolute;left:797px;top:82px;width:475px;height:989px;background:url("assets/real/room.webp") 38% 40%/1400px 788px;filter:brightness(1.25) saturate(1.05)}
 #doorArt .hole .glow{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 55%,rgba(255,226,170,.55),rgba(255,190,110,.2) 60%,rgba(0,0,0,.25))}
 #doorArt .leaf{position:absolute;left:797px;top:82px;width:475px;height:989px;transform-origin:0 50%;background:url("assets/real/door.webp") -797px -82px/2048px 1152px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
-#doorArt .leaf .shine{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,0));opacity:0}
+#doorArt .leaf .shine{position:absolute;inset:0;background:#000;opacity:0;will-change:opacity}
+#doorCam{will-change:transform}#doorArt .leaf{will-change:transform;backface-visibility:hidden}
 #doorArt .plate{position:absolute;left:207px;top:228px;width:68px;height:24px;display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:13px;letter-spacing:.14em;color:rgba(70,45,10,.85);text-shadow:0 1px 0 rgba(255,235,180,.55)}
 #doorArt .tag{position:absolute;left:1190px;top:600px;width:118px;padding:22px 10px 14px;background:#efe6d4;box-shadow:0 10px 14px -6px rgba(0,0,0,.75);transform:rotate(5deg);transform-origin:46px 0;text-align:center;filter:brightness(.62) sepia(.15);animation:sway 3s ease-in-out infinite alternate}
 #doorArt .tag::before{content:"";position:absolute;left:40px;top:8px;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px #a8957a}
@@ -368,7 +369,7 @@ body.room-on #book::after{content:"";position:absolute;left:2%;right:2%;bottom:-
 #doorArt .tag span{display:block;font-family:var(--sans);font-weight:700;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#8e1c32}
 #doorArt .tag b{display:block;font-family:var(--hand);font-weight:700;font-size:20px;color:var(--pen);line-height:1;margin-top:5px}
 @keyframes sway{from{transform:rotate(3deg)}to{transform:rotate(7deg)}}
-#doorArt .spill{position:absolute;left:560px;top:1040px;width:950px;height:140px;background:radial-gradient(50% 40% at 50% 30%,rgba(255,200,120,.75),transparent);opacity:0;mix-blend-mode:screen}
+#doorArt .spill{position:absolute;left:560px;top:1040px;width:950px;height:140px;background:radial-gradient(50% 40% at 50% 30%,rgba(255,200,120,.75),transparent);opacity:0;will-change:opacity}
 .door-hint{position:absolute;bottom:calc(var(--sab) + 7vh);left:0;right:0;text-align:center;font-family:var(--hand);font-size:clamp(20px,3vh,28px);color:#f3dcb4;opacity:0;text-shadow:0 2px 8px #000}
 
 /* ================= voice notes ================= */
@@ -481,6 +482,7 @@ body.room-on #book::after{content:"";position:absolute;left:2%;right:2%;bottom:-
 .friend .pageno{right:7cqw!important;left:auto!important}
 
 /* ================= the room in 3D ================= */
+#museum.prepping,#museum.prepping *{pointer-events:none!important}#museum.prepping{z-index:-1}
 #museum{position:fixed;inset:0;z-index:59;background:#120c09;touch-action:none;transition:opacity 1.1s ease}
 #museum[hidden]{display:none}
 #mCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}

@@ -464,7 +464,11 @@ function walkIn(fromDoor) {
   const sig = JSON.stringify([shown, unlocked, WISHES.length]);
   stopAuto();
   const h = $('#mHint'); if (h) { h.style.opacity = 1; setTimeout(() => { h.style.opacity = 0; }, 9000); }
-  return window.MemGallery.open({A, WISHES, POSTS, HB, postURL, ICON, added: shown, unlocked, BIRTHDAY, sig, isMuted: () => muted, deferShow: !!fromDoor, onExit: showDiary});
+  return window.MemGallery.open(museumCtx(fromDoor));
+}
+function museumCtx(fromDoor) {
+  const shown = {1: true, 2: true, 3: true, 4: unlocked};
+  return {A, WISHES, POSTS, HB, postURL, ICON, added: shown, unlocked, BIRTHDAY, sig: JSON.stringify([shown, unlocked, WISHES.length]), isMuted: () => muted, deferShow: !!fromDoor, onExit: showDiary};
 }
 // leaving the museum by his diary: the diary opens
 function showDiary() {
@@ -837,6 +841,9 @@ function doorIdle() {
   gsap.fromTo('#doorHint', {opacity: 0}, {opacity: 1, duration: 1, delay: 1.2});
   // load the first pages while he stands at the door
   $$('#book img, #room img').slice(0, 30).forEach(i => i.decode && i.decode().catch(() => {}));
+  // and get the museum ready behind the door, so opening it doesn't stutter
+  const ready = () => { if (!opened && window.MemGallery && MemGallery.prep) MemGallery.prep(museumCtx(true)); };
+  setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(ready, {timeout: 1500}) : ready()), 700);
 }
 async function openDiary() {
   if (opened) return; opened = true;
@@ -853,7 +860,8 @@ async function openDiary() {
     .add(() => noise(.9, 300, 160, .05, 3), 1.3)
     .to('#doorArt .spill', {opacity: 1, duration: 1.6}, 1.3)
     .to('#doorArt .tag', {opacity: 0, duration: .25}, 1.3)
-    .to('#doorArt .leaf', {rotateY: 72, transformPerspective: 2200, filter: 'brightness(.55)', duration: 1.9 * q, ease: 'power2.inOut'}, 1.3)
+    .to('#doorArt .leaf', {rotateY: 72, transformPerspective: 2200, duration: 1.9 * q, ease: 'power2.inOut'}, 1.3)
+    .to('#doorArt .leaf .shine', {opacity: .45, duration: 1.9 * q, ease: 'power2.inOut'}, 1.3)
     .to('#doorCam', {scale: 3.4, duration: 1.8 * q, ease: 'power2.in'}, 2.5)
     .add(() => { const m = $('#museum'); m.style.opacity = 0; m.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => { m.style.opacity = 1; })); }, 3.5)
     .to(door, {opacity: 0, duration: .7}, 3.6)
@@ -876,5 +884,5 @@ findVoices();
 loadX();
 loadSheet().then(ch => { if (ch) { rebuild(); buildRoom(); Object.keys(added).forEach(k => addItem(+k, false)); findVoices(); } });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 120); });
-if (PREVIEW) window.__jump = i => jumpTo(i);
+if (PREVIEW) { window.__jump = i => jumpTo(i); window.__mctx = museumCtx; }
 })();
