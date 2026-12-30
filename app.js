@@ -45,7 +45,7 @@ const WISHES = [
   {n:'Sana',       h:'siza_sana',       id:'2136897942510571791', d:4,  w:'Arz kiya hai... Dur se dekha to samandar nazar aya, pass jake dekha to Bandar tha 🐒😭 Armaan = 🐒💀', r:''},
   {n:'Pranav',     h:'Pdevilx64251513', id:'2137263191453515949', d:3,  w:'May Allah transform your aspirations into milestones and your existence into a beautiful testament of blessings.', r:''},
   {n:'Tahir',      h:'King_Messi_010',  id:'2137619022690804090', d:2,  w:'May your destiny transcend every expectation and your life become a masterpiece of beautifully unforeseen possibilities.', r:''},
-  {n:'Naziya',     h:'naaazzz31',       id:'', d:1,  w:'May your presence always be celebrated, your kindness remembered, and your life blessed with a thousand beautiful surprises 🤍👑🐯', r:''},
+  {n:'Naziya',     h:'naaazzz31',       id:'2137979534175814050', d:1,  w:'May your presence always be celebrated, your kindness remembered, and your life blessed with a thousand beautiful surprises 🤍👑🐯', r:''},
 ];
 const HB = 'HBDARMAAN';
 const POSTS = {
@@ -58,7 +58,7 @@ const POSTS = {
   day10:{u:HB,id:'2134874671212540308'},
   aw0:{u:HB,id:'2135057605173403808'}, aw1:{u:HB,id:'2135225551921279005'}, aw2:{u:HB,id:'2135400984281219498'}, aw3:{u:HB,id:'2135586128036274296'}, aw4:{u:HB,id:'2135963498157097280'}, aw5:{u:HB,id:'2136084323350786408'}, day5:{u:HB,id:'2136783061862035954'},
   aw6:{u:HB,id:'2136369593237274977'}, aw7:{u:HB,id:'2136447099671900198'}, aw8:{u:HB,id:'2136765276364652847'}, aw9:{u:HB,id:'2137060628028338515'}, aw10:{u:HB,id:'2137171228486234455'},
-  file6:{u:HB,id:'2137488716696621324'}, exec:{u:HB,id:'2137627242318684173'},
+  file6:{u:HB,id:'2137488716696621324'}, exec:{u:HB,id:'2137627242318684173'}, file000:{u:HB,id:'2137980720933118390'},
   ink1:{u:HB,id:'2133776303069466764'}, ink2:{u:HB,id:'2134136761475588222'}, ink3:{u:HB,id:'2134511128718004576'}, ink4:{u:HB,id:'2134644004264333443'}, ink5:{u:HB,id:'2134885895543361640'}
 };
 const PFP_LIVE = {
@@ -278,6 +278,10 @@ function buildPages() {
     story('29 December', 'Final reveal 31st ko ⏳', `<p>Plan 31 ka tha. Lafda roz ka 😂</p>
     <p>Ye tha behind the scenes, jo kisi ne nahi dekha.</p>
     <p>Bas ek panna baaki hai…</p>`));
+  spread(postPage('posts/file000.webp', postURL(HB, POSTS.file000.id), 'File 000 · Memories Ka Ghar 🏠', '30 December · na game, na roast, sirf yaadein', 'You guys built me a whole House?? 😭 Every poster even my own replies on the walls... I have no words yaar :((((( "Welcome home..Armaan" got me frrr 🫂🧿 Now how do I wait till 12 for that last wall?? I will keep visiting it whenever I miss these beautiful memories. Alhamdulillah ❤️🧿'),
+    story('30 December', 'Welcome home, Armaan 🏠', `<p>Ye ghar tera hai. Har poster, har dua, har reply… sab yahin sambhal ke rakha hai.</p>
+    <p>Jab bhi yaad aaye, bas darwaza khatkhata dena 🚪</p>
+    <p>Aakhri deewar 31 ki raat 12 baje khulegi 🧿</p>`));
   spread(postPage('posts/gussa.webp', postURL(HB, POSTS.gussa.id), 'Gussa paanch minute ka… dosti hamesha ki', '13 December'),
     postPage('posts/replies.webp', postURL(HB, POSTS.replies.id), 'Tere saare replies, humne sambhal ke rakhe', '12 December'));
   spread(story('tere replies', 'Saved ❤️', `<ul><li>“What is this mystery? 🤔”</li><li>“Bhai yeh kya kar diya aap sabne ❤️”</li>
